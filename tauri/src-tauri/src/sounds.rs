@@ -73,6 +73,10 @@ pub struct SoundEntry {
     pub tx: Sender<SoundCommand>,
 }
 
+fn stop_pending(rx: &Receiver<SoundCommand>) -> bool {
+    rx.try_iter().any(|cmd| matches!(cmd, SoundCommand::Stop))
+}
+
 /// Plays a sound file with the specified configuration and control channel.
 ///
 /// This function creates an audio stream and sink, loads the specified sound file,
@@ -98,6 +102,8 @@ pub fn play_sound(
         OutputStream::try_default().map_err(|_| SoundsError::StreamCreationError)?;
     let sink = Sink::try_new(&stream_handle).map_err(|_| SoundsError::SinkCreationError)?;
 
+    // A new sink starts playing as soon as a source is appended.
+    sink.pause();
     sink.set_volume(config.volume);
     sink.set_speed(config.speed);
 
@@ -110,6 +116,9 @@ pub fn play_sound(
         let source = Decoder::new(file).map_err(|_| SoundsError::SourceCreationError)?;
         sink.append(source);
     };
+    if stop_pending(&rx) {
+        return Ok(());
+    }
     sink.play();
 
     loop {
@@ -182,5 +191,32 @@ pub fn get_all_sounds() -> Vec<(&'static str, SoundConfig)> {
                 looped: true,
             },
         ),
+        (
+            "resources/sounds/mic-muted.wav",
+            SoundConfig {
+                speed: DEFAULT_SPEED,
+                volume: MEDIUM_VOLUME,
+                looped: false,
+            },
+        ),
+        (
+            "resources/sounds/mic-unmuted.wav",
+            SoundConfig {
+                speed: DEFAULT_SPEED,
+                volume: MEDIUM_VOLUME,
+                looped: false,
+            },
+        ),
     ]
+}
+
+#[test]
+fn queued_stop_prevents_playback_even_after_ping() {
+    let (tx, rx) = std::sync::mpsc::channel();
+    assert!(!stop_pending(&rx));
+    tx.send(SoundCommand::Ping).unwrap();
+    assert!(!stop_pending(&rx));
+    tx.send(SoundCommand::Ping).unwrap();
+    tx.send(SoundCommand::Stop).unwrap();
+    assert!(stop_pending(&rx));
 }
