@@ -829,7 +829,9 @@ function MediaControls({
   setIsScreenSharing: (sharing: boolean) => void;
 }) {
   const { localParticipant } = useLocalParticipant();
+  const hasAudioEnabledRef = useRef(hasAudioEnabled);
   useEffect(() => {
+    hasAudioEnabledRef.current = hasAudioEnabled;
     if (!localParticipant) return;
 
     // Handle microphone - mute when disabled to keep track published
@@ -840,7 +842,10 @@ function MediaControls({
       if (micTrack && micTrack.track instanceof LocalTrack) {
         micTrack.track.unmute();
       } else {
-        localParticipant.setMicrophoneEnabled(true);
+        localParticipant.setMicrophoneEnabled(true).then((publication) => {
+          // The user may have turned the mic off while it was still being published
+          if (!hasAudioEnabledRef.current) publication?.mute();
+        });
       }
     } else {
       const micTrack = localParticipant

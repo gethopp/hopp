@@ -1687,12 +1687,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@livekit/protocol@npm:1.45.8":
-  version: 1.45.8
-  resolution: "@livekit/protocol@npm:1.45.8"
+"@livekit/protocol@npm:1.56.0":
+  version: 1.56.0
+  resolution: "@livekit/protocol@npm:1.56.0"
   dependencies:
     "@bufbuild/protobuf": "npm:^1.10.0"
-  checksum: 10c0/fa89cfb86b4110649e0a00df88584ae08b8e5764657a469b57448ec9a88b7d2f3ef8752a8ef4af9a293d2b13330918ac2726a10cf3f55557909fd0a70a2fb57d
+  checksum: 10c0/b8cc3c43f9a602744ecd5312d40d5be2bb14b226a781ddee880f6a66d04bc65dde473ac4edba1e482b5adc80e7274d56de356a6bcf002008a0e4b4d036393933
   languageName: node
   linkType: hard
 
@@ -4360,6 +4360,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/sdp-transform@npm:^2.15.0":
+  version: 2.15.0
+  resolution: "@types/sdp-transform@npm:2.15.0"
+  checksum: 10c0/8740a51ef3478dcc560952d815edb650680f924e00fcb19eea74a8422640e9a1e18a63d9dda750576598cb1c15b8bb6a68bd5076a9e9ac170d828cb97fa1ff26
+  languageName: node
+  linkType: hard
+
 "@types/trusted-types@npm:^2.0.7":
   version: 2.0.7
   resolution: "@types/trusted-types@npm:2.0.7"
@@ -6979,7 +6986,7 @@ __metadata:
     hotkeys-js: "npm:^3.13.10"
     howler: "npm:^2.2.4"
     immer: "npm:^10.1.1"
-    livekit-client: "npm:^2.4.2"
+    livekit-client: "npm:^2.26.3"
     lodash: "npm:^4.17.21"
     openapi-fetch: "npm:^0.13.3"
     openapi-react-query: "npm:^0.2.8"
@@ -7551,22 +7558,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"livekit-client@npm:^2.16.1, livekit-client@npm:^2.4.2":
-  version: 2.19.0
-  resolution: "livekit-client@npm:2.19.0"
+"livekit-client@npm:^2.26.3":
+  version: 2.26.3
+  resolution: "livekit-client@npm:2.26.3"
   dependencies:
     "@livekit/mutex": "npm:1.1.1"
-    "@livekit/protocol": "npm:1.45.8"
+    "@livekit/protocol": "npm:1.56.0"
+    "@types/sdp-transform": "npm:^2.15.0"
     events: "npm:^3.3.0"
     jose: "npm:^6.1.0"
     loglevel: "npm:^1.9.2"
+    machina: "npm:^7.0.0"
     sdp-transform: "npm:^2.15.0"
     tslib: "npm:2.8.1"
     typed-emitter: "npm:^2.1.0"
-    webrtc-adapter: "npm:9.0.5"
+    webrtc-adapter: "npm:9.0.6"
   peerDependencies:
     "@types/dom-mediacapture-record": ^1
-  checksum: 10c0/7c9a75678fe976e69dc02a32f6126f7c1746ee6571dbe9ffcc617829e18abf95779b34a34ec645708d7142e8cd5940f038982820d0378f12295bf03f55c19f0b
+  checksum: 10c0/c18bf514f5d53d54e13f717ac1a272091c9ef86120ebbd26c074aa07825070e5577db5f62b1d53e3b17ee59c6b3ac1ac5a6534f2dcefca58c93dfb95c09e194c
   languageName: node
   linkType: hard
 
@@ -7682,6 +7691,13 @@ __metadata:
   peerDependencies:
     react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
   checksum: 10c0/b1283f1a2302a50d6a16bd67b9f7417ae08a74cba59ae5ca9953527cb9724247df12ba8c72ca2fc6a70b745f8315cc709ac7573643c4088728766da151999ef6
+  languageName: node
+  linkType: hard
+
+"machina@npm:^7.0.0":
+  version: 7.0.1
+  resolution: "machina@npm:7.0.1"
+  checksum: 10c0/5f45806cd4dc2c89a760a7664947d381d337fcdbe4f3fde5dac784c3201db77961cebdea192cf14a4ea5a608d3d0e2b786a5dea40cfd4b44713cef02e687555d
   languageName: node
   linkType: hard
 
@@ -11274,7 +11290,7 @@ __metadata:
     eslint-plugin-react-hooks: "npm:^5.0.0"
     eslint-plugin-react-refresh: "npm:^0.4.18"
     globals: "npm:^15.14.0"
-    livekit-client: "npm:^2.16.1"
+    livekit-client: "npm:^2.26.3"
     lucide-react: "npm:^0.553.0"
     motion: "npm:^12.23.24"
     postcss: "npm:^8.5.2"
@@ -11337,12 +11353,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webrtc-adapter@npm:9.0.5":
-  version: 9.0.5
-  resolution: "webrtc-adapter@npm:9.0.5"
+"webrtc-adapter@npm:9.0.6":
+  version: 9.0.6
+  resolution: "webrtc-adapter@npm:9.0.6"
   dependencies:
     sdp: "npm:^3.2.0"
-  checksum: 10c0/81edc946315d1276ac3c9cb5cb66992305e8bd4acb1634b0eded28afe49c2b1a7f3bd31e180cca9d886ee2ffdf765c122f7d5ec6aa8558758f9daefe79f9a09a
+  checksum: 10c0/19b44f507d4583df300ce338a24fe343473edf433228978666eacfc7eee27d2603cb8683da8f1bb380031ac5e827e224824d2921395e008fea85d14ad59b1aba
   languageName: node
   linkType: hard
 
